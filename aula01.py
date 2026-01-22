@@ -1,6 +1,7 @@
 # - - - Atividade 04 - - -
 import math 
 from datetime import date
+import time
 print("Ola aluno ao sistema de media de notas!")
 nome = input("Por favor digite seu nome completo: ")
 if(len(nome) < 3):
@@ -68,8 +69,18 @@ if(n4 > 10 or n4 < 0 or math.isnan(n4)):
         n4 = int(nota1)
         if(n4 < 10 and n4>0):
             break
+status = "APROVADO" if ((n1+n2+n3+n4) / 4) >= 6 else "REPROVADO"
 
-print(f"{"-"*50}\nAluno: {nome}     Data: {date.today()}\nProfessor: {professor}     Materia: {materia}\n           MEDIA: {(n1+n2+n3+n4) / 4}\n{"-"*50}")
+
+def carregando():
+    print("Carregando", end="")
+    for i in range(3):
+        time.sleep(1)
+        print(".", end="")
+    print("\n")
+carregando()
+
+print(f"{"-"*50}\nAluno: {nome}     Data: {date.today()}\nProfessor: {professor}     Materia: {materia}\nMEDIA: {(n1+n2+n3+n4) / 4}          Status: {status}\n{"-"*50}")
 
 
 # - - -  - - - - -   - - -
